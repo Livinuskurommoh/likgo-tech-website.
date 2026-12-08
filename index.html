@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LikGo Tech supplies robotics parts, LEGO bricks and Arduino sensors, and helps schools build robotics laboratories and clubs.">
+  <meta name="theme-color" content="#081b33">
+  <title>LikGo Tech | Robotics & STEM Education</title>
+  <style>
+    :root{--navy:#081b33;--blue:#1468d4;--cyan:#22c7d9;--yellow:#ffc943;--ink:#17243a;--muted:#64748b;--light:#f3f7fc;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1140px,92%);margin:auto}
+    header{background:rgba(8,27,51,.97);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 5px 22px #07172a22}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:1.25rem;font-weight:800;letter-spacing:.2px}
+    .brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.25rem}
+    nav{display:flex;align-items:center;gap:25px;font-size:.94rem;color:#dce8f7}nav a:hover{color:var(--yellow)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:12px 19px;font-weight:750;background:var(--yellow);color:#13243a;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .menu{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:8px 11px;font-size:1.2rem}
+    .hero{background:radial-gradient(circle at 82% 20%,#174b7d 0,transparent 32%),linear-gradient(120deg,#07172b,#0b2b50 65%,#0a3d60);color:#fff;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:86px 0 92px}
+    .eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+    h1{font-size:clamp(2.5rem,5.2vw,4.6rem);line-height:1.07;letter-spacing:-1.8px;margin:17px 0 20px}
+    h1 span{color:var(--yellow)}.hero p{font-size:1.12rem;color:#d5e4f5;max-width:600px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn-outline{border:1px solid #ffffff70;color:#fff;background:transparent}
+    .hero-art{min-height:350px;position:relative;display:grid;place-items:center}
+    .orbit{width:min(350px,85vw);aspect-ratio:1;border:1px solid #6bd9ed55;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1b5d8766,transparent 65%)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #6bd9ed66;border-radius:50%;inset:28px;transform:rotate(35deg)}
+    .orbit:after{inset:65px;transform:rotate(-25deg)}
+    .robot{font-size:9rem;filter:drop-shadow(0 15px 20px #0007);z-index:1}
+    .float{position:absolute;background:#fff;color:var(--navy);padding:10px 14px;border-radius:12px;font-size:.85rem;font-weight:800;box-shadow:0 12px 30px #0003}
+    .f1{top:26px;left:-5px}.f2{right:-8px;top:95px}.f3{bottom:25px;left:5px}
+    section{padding:78px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 42px}.section-head h2{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.2;margin:10px 0 13px;color:var(--navy)}
+    .section-head p{color:var(--muted);margin:0}.services{background:var(--light)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid #e4ebf4;border-radius:16px;padding:27px;box-shadow:0 8px 28px #0c2a4a09;transition:.2s}
+    .card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #0c2a4a16}
+    .ico{width:54px;height:54px;border-radius:14px;background:#e8f5ff;display:grid;place-items:center;font-size:1.8rem;margin-bottom:17px}
+    .card h3{color:var(--navy);margin:0 0 9px;font-size:1.18rem}.card p{color:var(--muted);margin:0;font-size:.96rem}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-panel{background:linear-gradient(145deg,#0a2442,#12558a);color:#fff;border-radius:20px;padding:36px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-panel .big{font-size:4.5rem}.about-panel h3{font-size:1.7rem;line-height:1.25;margin:0}.about-panel p{color:#d7e8f8;margin-bottom:0}
+    .about-copy h2{font-size:2.3rem;line-height:1.2;color:var(--navy);margin:10px 0 17px}.about-copy p{color:var(--muted)}
+    .ticks{list-style:none;padding:0;margin:23px 0}.ticks li{margin:10px 0}.ticks li:before{content:"✓";color:#087eaa;font-weight:900;margin-right:10px}
+    .process{background:var(--light)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .step{padding:24px;background:#fff;border-radius:14px}.num{font-weight:900;color:var(--blue);font-size:1.7rem}.step h3{margin:5px 0;color:var(--navy)}.step p{color:var(--muted);margin:0}
+    .cta{background:linear-gradient(110deg,#0b2a4b,#105b88);color:#fff;text-align:center;padding:65px 20px}.cta h2{font-size:2.25rem;line-height:1.2;margin:0 0 12px}.cta p{color:#d5e8f8;margin:0 auto 25px;max-width:650px}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}.contact-info h2{font-size:2.2rem;color:var(--navy);line-height:1.2}.contact-info p{color:var(--muted)}
+    .contact-line{display:flex;gap:13px;align-items:center;margin:18px 0}.contact-line strong{display:block;color:var(--navy)}.contact-line small{color:var(--muted)}
+    form{background:var(--light);padding:28px;border-radius:16px}label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 6px}
+    input,textarea,select{width:100%;padding:13px;border:1px solid #d5dfeb;border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
+    textarea{min-height:115px;resize:vertical}form button{border:0;cursor:pointer;margin-top:17px;width:100%;font:inherit}
+    footer{background:#061629;color:#c6d5e5;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.9rem}.foot strong{color:#fff}
+    @media(max-width:800px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{padding:65px 0}.hero-art{min-height:300px}.cards{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);padding:20px 4%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}}
+    @media(max-width:560px){.cards,.steps{grid-template-columns:1fr}section{padding:60px 0}.hero-art{min-height:260px}.robot{font-size:7rem}.float{font-size:.72rem}.about-panel{min-height:280px;padding:27px}.foot{flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brandmark">L</span><span>LikGo Tech</span></a>
+    <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#schools">For Schools</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Robotics • STEM • Innovation</div>
+        <h1>Build ideas.<br><span>Bring robots to life.</span></h1>
+        <p>LikGo Tech helps learners, educators and organisations explore the future through robotics. We supply quality learning components and support schools in building practical, engaging robotics programmes.</p>
+        <div class="hero-actions"><a class="btn" href="#services">Explore our services</a><a class="btn btn-outline" href="#contact">Talk to our team</a></div>
+      </div>
+      <div class="hero-art" aria-label="Robotics illustration">
+        <div class="orbit"><div class="robot">🤖</div><span class="float f1">LEARN</span><span class="float f2">BUILD</span><span class="float f3">INNOVATE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What we do</div><h2>Practical solutions for a hands-on future</h2><p>From the components on your workbench to a complete robotics programme in your school, we help make technology learning practical.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">⚙️</div><h3>Robotics Parts & Components</h3><p>Source robotics parts and essential components for building, repairing and experimenting with robots and STEM projects.</p></article>
+        <article class="card"><div class="ico">🧱</div><h3>LEGO Bricks & Building Kits</h3><p>Explore creative construction with LEGO bricks and compatible building materials for design, problem-solving and robotics activities.</p></article>
+        <article class="card"><div class="ico">🔌</div><h3>Arduino Boards & Sensors</h3><p>Get Arduino boards, sensors and related electronics components for learning programming, automation and interactive projects.</p></article>
+        <article class="card"><div class="ico">🦾</div><h3>Robot-Building Consultancy</h3><p>Get guidance on planning and developing robot projects—from choosing components to designing, assembling and testing prototypes.</p></article>
+        <article class="card"><div class="ico">🏫</div><h3>Robotics Laboratory Setup</h3><p>We help schools plan and establish robotics laboratories, including equipment selection, learning resources and practical lab organisation.</p></article>
+        <article class="card"><div class="ico">🚀</div><h3>Robotics Clubs for Schools</h3><p>Start or strengthen a school robotics club with support for club structure, activity planning, project ideas and hands-on learning sessions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-panel"><div class="big">💡</div><h3>Turning curiosity into practical skills.</h3><p>We believe every learner should have the opportunity to explore, create and experiment with technology.</p></div>
+      <div class="about-copy"><div class="eyebrow">About LikGo Tech</div><h2>Making robotics learning accessible and inspiring.</h2><p>LikGo Tech is focused on supporting robotics and STEM education through component supply, technical guidance and school-based learning programmes.</p><p>Whether you are a teacher starting a new club, a school planning a robotics lab or a young innovator working on a project, we aim to help you take the next step.</p>
+        <ul class="ticks"><li>Learning through practical projects</li><li>Support for schools and educators</li><li>Components for creativity and experimentation</li><li>Guidance from idea to prototype</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="schools">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Partner with us</div><h2>Bring robotics into your school</h2><p>We can work with your school to shape a programme that suits your learners, space and goals.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>Tell us your vision</h3><p>Share your school’s goals, learner age groups, available space and areas of interest.</p></div>
+        <div class="step"><div class="num">02</div><h3>Plan your setup</h3><p>Discuss suitable components, lab requirements, club activities and learning projects.</p></div>
+        <div class="step"><div class="num">03</div><h3>Start creating</h3><p>Equip your learners to explore robotics through guided, practical activities and projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to build something amazing?</h2>
+    <p>Let’s equip your learners, set up your robotics laboratory or help bring your next robot project to life.</p>
+    <a class="btn" href="#contact">Start a conversation</a>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info"><div class="eyebrow">Contact us</div><h2>Let’s talk robotics.</h2><p>Contact LikGo Tech to ask about components, consultancy, robotics laboratory setup or school robotics clubs.</p>
+        <div class="contact-line"><div class="ico">📞</div><div><strong>Call or WhatsApp</strong><small>+234 703 603 0774</small></div></div>
+        <div class="contact-line"><div class="ico">🌐</div><div><strong>Website</strong><small>www.likgotech.com.ng</small></div></div>
+        <p><small>Use the enquiry form and it will open a WhatsApp message addressed to LikGo Tech.</small></p>
+      </div>
+      <form id="enquiry">
+        <h3 style="margin:0;color:#081b33">Send an enquiry</h3>
+        <label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name">
+        <label for="interest">What are you interested in?</label>
+        <select id="interest" name="interest"><option>Robotics parts and components</option><option>LEGO bricks and building kits</option><option>Arduino boards and sensors</option><option>Robot-building consultancy</option><option>Robotics laboratory setup</option><option>School robotics club</option><option>Other enquiry</option></select>
+        <label for="message">Your message</label><textarea id="message" name="message" required placeholder="Tell us a little about your project or school..."></textarea>
+        <button class="btn" type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><strong>LikGo Tech</strong> — Robotics, STEM & Innovation</div><div>© <span id="year"></span> LikGo Tech. All rights reserved.</div></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('enquiry').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const interest = document.getElementById('interest').value;
+    const message = document.getElementById('message').value.trim();
+    const text = `Hello LikGo Tech, my name is ${name}. I am interested in: ${interest}. ${message}`;
+    window.open('https://wa.me/2347036030774?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
+</body>
+</html>
